@@ -411,15 +411,37 @@
         loop.setAttribute('style', 'position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible'); p.appendChild(loop); }
       loop.style.display = '';
       loop.innerHTML = '<g fill="none" stroke="#E9A3B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/><path d="M' + hd(0.5) + ' L' + end + ' L' + hd(-0.5) + '"/></g>';
+      prep(loop);
     } else if (box) {
       p.style.paddingBottom = ''; a.style.cssText = ''; if (loop) loop.style.display = 'none';
       var br = box.getBoundingClientRect(), gap = br.left - blk.right;
       var midY = ((last.top + last.bottom) / 2 + (br.top + br.bottom) / 2) / 2;
       e.style.left = (blk.right + (gap - 56) / 2 - br.left) + 'px'; e.style.right = 'auto';
       e.style.top = (midY - 16 - br.top) + 'px'; e.style.transform = 'none';
+      prep(e);
     }
   }
+  /* Draw-on: the arrow stays hidden until the invitation scrolls into view, then is drawn in about 2s */
+  var drawn = !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function prep(svg){
+    [].forEach.call(svg.querySelectorAll('path'), function(q){
+      var L = q.getTotalLength() + 1;
+      q.style.transition = 'none'; q.style.strokeDasharray = L + ' ' + L; q.style.strokeDashoffset = drawn ? 0 : L;
+    });
+  }
+  function draw(){
+    var svg = window.innerWidth <= 920 ? loop : e; if (!svg) return;
+    var ps = svg.querySelectorAll('path'); svg.getBoundingClientRect();
+    if (ps[0]) { ps[0].style.transition = 'stroke-dashoffset 1.55s cubic-bezier(.45,.05,.4,1)'; ps[0].style.strokeDashoffset = 0; }
+    if (ps[1]) { ps[1].style.transition = 'stroke-dashoffset .45s ease-out 1.5s'; ps[1].style.strokeDashoffset = 0; }
+  }
   place(); window.addEventListener('resize', place);
+  if (!drawn) {
+    var io = new IntersectionObserver(function(en){
+      if (en[0].isIntersecting) { drawn = true; io.disconnect(); setTimeout(draw, 250); }
+    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+    io.observe(p);
+  }
   if (document.fonts) document.fonts.ready.then(place);
 })();
 </script>
