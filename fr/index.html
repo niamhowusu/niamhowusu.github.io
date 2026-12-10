@@ -100,6 +100,8 @@
 .lit-hint{margin:0;padding:8px 28px;border-top:1px solid #E8E4DF;font-size:13px;color:#77717A;display:flex;align-items:center;gap:6px}
 @media (prefers-reduced-motion: no-preference){.card.lit-card:hover{transform:none}}
 .lit-row-title p{font-weight:500;font-size:19px}
+.lit-cover{flex:0 0 76px;width:76px;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(30,28,31,.12),0 4px 12px rgba(30,28,31,.10)}
+@media (max-width: 700px){.lit-cover{flex-basis:56px;width:56px}.lit-top-cover{gap:14px !important}}
 .lit-fig{margin:0;display:flex;flex-direction:column;gap:6px;max-width:300px}
 .lit-row-figs>div{gap:18px}
 .lit-img{aspect-ratio:3/2;border-radius:8px;background:#E9EAE6;border:1.5px dashed #B8BBB4;display:flex;align-items:center;justify-content:center;color:#77717A;font-size:14px}
@@ -212,12 +214,15 @@
 
 <!-- Sample 1: literary -->
 <article class="card reveal lit-card" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
-<div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
+<div class="lit-top lit-top-cover" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; align-items: flex-start; gap: 20px">
+<img class="lit-cover" src="../octavia-cover.jpg" alt="Couverture de L’Étrangeté de Mathilde T. et autres nouvelles de Gaël Octavia (Gallimard, 2025)" width="240" height="351" loading="lazy">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
 <h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">« Gardiens de mémoire » de Gaël Octavia</h3>
 <p style="margin: 0; color: #55505A; font-size: 15px">Traduction littéraire · Français vers anglais · Mémoire de master (note : 85)</p>
 </div>
 <p style="margin: 0; color: #55505A; font-size: 15px">Un projet de traduction littéraire à partir du recueil de nouvelles de l’autrice martiniquaise Gaël Octavia, qui explore des thèmes et des expériences ancrés dans l’identité et la culture martiniquaises. <span style="color: #77717A">Extrait de <i>L’Étrangeté de Mathilde T. et autres nouvelles</i> (Gaël Octavia, 2025).</span></p>
+</div>
 </div>
 <div class="lit-scroll" tabindex="0" role="region" aria-label="Extrait : original français et traduction anglaise, côte à côte">
 <div class="lit-head" aria-hidden="true"><span>Original · français</span><span>Traduction · anglais</span></div>
