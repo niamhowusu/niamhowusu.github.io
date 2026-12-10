@@ -45,7 +45,7 @@
 .fix ins{margin-left:4px;font-family:'Caveat',cursive;font-size:1.3em;font-weight:600;line-height:1;color:#C8355F;text-decoration:none}
 .mt-wide .fix ins,.mt-wide .pen-inline{display:none}
 .mt-wide .fix del{text-decoration:none}
-.mt-note{position:absolute;left:0;right:0;display:flex;gap:6px;align-items:center;font-family:'Caveat',cursive;font-size:27px;font-weight:600;line-height:1;color:#C8355F;transform:rotate(-2deg);transform-origin:left center}
+.mt-note{position:absolute;left:0;right:0;display:flex;gap:6px;align-items:flex-start;font-family:'Caveat',cursive;font-size:27px;font-weight:600;line-height:1;color:#C8355F;transform:rotate(-2deg);transform-origin:left center}
 .pen-n{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.25em;height:1.25em;margin-left:3px;border:1.5px solid #C8355F;border-radius:50%;font-family:'Caveat',cursive;font-size:.95em;font-weight:600;line-height:1;color:#C8355F;vertical-align:.2em}
 .mt-note .pen-n{font-size:17px;margin-left:0}
 .mt-num{font-size:.62em;margin-left:2px;vertical-align:.55em}
@@ -363,7 +363,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </div>
 <div>
 <p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #77717A">Pourquoi je l’ai modifié</p>
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #3D3840"><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">1</span><span><b style="font-weight: 600">Terminologie.</b> « Egalitarian grammar » est un calque absent des corpus anglais ; « gender-inclusive language » est le terme consacré.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">2</span><span><b style="font-weight: 600">Grammaire.</b> Le verbe pronominal (<i>se manifeste</i>) donne une construction peu naturelle en anglais.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">3</span><span><b style="font-weight: 600">Fonction.</b> La phrase d’exemple illustre le fonctionnement de la grammaire française : elle reste donc en français.</span></li></ol>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #3D3840"><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">1</span><span><b style="font-weight: 600">Terminologie.</b> « Egalitarian grammar » est un calque absent des corpus anglais ; « gender-inclusive language » est le terme consacré.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">2</span><span><b style="font-weight: 600">Grammaire.</b> Le verbe pronominal (<i>se manifeste</i>) donne une construction peu naturelle en anglais.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">3</span><span><b style="font-weight: 600">Fonction.</b> La phrase sert à illustrer la grammaire française : la traduire irait à l’encontre de son objectif. Elle reste donc en français.</span></li></ol>
 </div>
 </div>
 <div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
@@ -453,10 +453,12 @@ div:has(> .type-wrap){align-items:flex-end !important}
         note.style.transform = 'rotate(' + [-3, 1.5, -1, 2.5, -2][i % 5] + 'deg)'; note.style.left = (J[0] + 4) + 'px';
         margin.appendChild(note);
         var h = note.offsetHeight, top = r.top - wr.top + r.height / 2 - h / 2;
+        if (top < 0) top = 0;
         if (top < last + 8) top = last + 8;
         note.style.top = top + 'px'; last = top + h;
-        var x1 = mr.left - wr.left - 8 + J[0], y1 = top + h / 2 + J[0] * 0.5, x2 = r.right - wr.left + 4, y2 = r.top - wr.top + r.height * 0.3;
+        var x1 = mr.left - wr.left - 8 + J[0], pn = note.querySelector('.pen-n'), y1 = top + pn.offsetTop + pn.offsetHeight / 2, nb = f.nextElementSibling && f.nextElementSibling.classList.contains('mt-num') ? f.nextElementSibling.getBoundingClientRect() : r, x2 = nb.right - wr.left + 3, y2 = r.top - wr.top + r.height * 0.3;
         var c1x = x1 - (x1 - x2) * 0.35, c1y = Math.min(y1, y2) - J[1], c2x = x2 + (x1 - x2) * 0.25 + J[2], c2y = y2 - J[1] * 0.6 + J[2] * 0.5;
+        c1y = Math.max(c1y, -4); c2y = Math.max(c2y, -4);
         g += '<path d="M' + x1 + ' ' + y1 + ' C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + PEN + '" stroke-width="' + J[3] + '" stroke-linecap="round"/>';
         var a = Math.atan2(y2 - c2y, x2 - c2x), L = J[4], sp = J[5];
         g += '<path d="M' + (x2 - L * Math.cos(a - sp)) + ' ' + (y2 - L * Math.sin(a - sp)) + ' L' + x2 + ' ' + y2 + ' L' + (x2 - L * 0.85 * Math.cos(a + sp * 0.8)) + ' ' + (y2 - L * 0.85 * Math.sin(a + sp * 0.8)) + '" fill="none" stroke="' + PEN + '" stroke-width="' + J[3] + '" stroke-linecap="round" stroke-linejoin="round"/>';
