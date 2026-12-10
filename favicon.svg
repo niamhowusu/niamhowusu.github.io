@@ -2,6 +2,8 @@
 <defs>
 <clipPath id="c"><circle cx="420" cy="462" r="458"/></clipPath>
 <filter id="bp" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="lo"/><feDisplacementMap in="SourceGraphic" in2="lo" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.85 0.55" numOctaves="2" seed="9" result="hi"/><feColorMatrix in="hi" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.44 1.63" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+<filter id="bps" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="lo"/><feDisplacementMap in="SourceGraphic" in2="lo" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.85 0.55" numOctaves="2" seed="9" result="hi"/><feColorMatrix in="hi" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.35" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+<style>@media (max-width: 64px){#ink{filter:url(#bps)}}</style>
 </defs>
 <circle cx="420" cy="462" r="458" fill="#FFFFFF"/>
 <g clip-path="url(#c)"><line x1="-38" y1="23.5" x2="878" y2="30.8" stroke="#423E45" stroke-opacity="0.2" stroke-width="11"/><line x1="-38" y1="293.5" x2="878" y2="300.8" stroke="#423E45" stroke-opacity="0.2" stroke-width="11"/><line x1="-38" y1="575.5" x2="878" y2="582.8" stroke="#423E45" stroke-opacity="0.2" stroke-width="11"/><line x1="-38" y1="867.5" x2="878" y2="874.8" stroke="#423E45" stroke-opacity="0.2" stroke-width="11"/>
@@ -9,7 +11,7 @@
 
 
 
-<g fill="#423E45" filter="url(#bp)">
+<g id="ink" fill="#423E45" filter="url(#bp)">
 <path d="M711.7 171.9 L710.5 178.9 L713.9 185.5 L717.8 193.4 L722.4 201.7 L727.3 209.7 L731.8 217.0 L735.9 224.4 L740.2 232.3 L745.3 239.6 L750.7 246.1 L755.7 251.2 L760.5 254.3 L762.1 253.4 L761.7 247.8 L759.7 240.8 L756.8 233.0 L753.0 224.8 L748.1 217.2 L743.6 210.0 L739.3 202.5 L734.5 194.4 L729.4 186.4 L724.2 179.3 L719.9 173.2 L713.2 171.0 Z" fill-opacity="0.95"/>
 <path d="M669.1 142.7 L669.5 153.2 L676.5 163.7 L684.6 176.2 L692.8 190.1 L701.7 203.5 L710.4 215.8 L718.0 228.8 L726.1 243.1 L735.3 256.7 L743.6 269.4 L750.6 280.2 L757.3 287.0 L759.1 285.9 L756.2 276.8 L749.9 265.6 L742.5 252.3 L734.7 237.8 L725.8 224.1 L717.8 211.3 L710.7 198.0 L702.6 184.0 L693.8 170.5 L686.1 157.7 L679.8 146.8 L670.6 141.8 Z" fill-opacity="0.95"/>
 <path d="M638.4 126.2 L639.2 138.4 L647.7 150.6 L656.8 165.6 L667.1 181.5 L678.5 196.7 L688.1 211.3 L697.3 226.2 L708.2 241.5 L718.5 257.2 L728.1 271.6 L737.5 283.0 L745.5 290.4 L747.3 289.2 L743.6 279.0 L736.8 265.9 L727.3 251.3 L717.0 235.7 L707.2 219.7 L697.3 205.3 L687.8 190.6 L678.7 174.0 L668.4 158.2 L658.5 143.6 L650.8 130.9 L640.1 125.1 Z" fill-opacity="0.95"/>
