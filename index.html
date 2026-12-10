@@ -84,6 +84,8 @@
 .logo img{position:absolute;top:0;left:0;z-index:20;display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #E8E4DF;background:#FFFFFF;transition:width .25s ease,height .25s ease,box-shadow .25s ease}
 .logo:hover img,.logo.zoom img{width:120px;height:120px;box-shadow:0 0 0 1px #E8E4DF,0 10px 28px rgba(30,28,31,.16)}
 @media (prefers-reduced-motion: reduce){.logo img{transition:none}}
+.type-label{margin:0 0 4px;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#B04860}
+div:has(> .type-wrap){align-items:flex-end !important}
 /* Sample extracts: card fits the viewport (heading and note stay visible); the text scrolls inside */
 .lit-scroll{height:60vh;min-height:240px;overflow-y:auto;overscroll-behavior:contain;outline:none;background:linear-gradient(90deg,#FFFFFF 50%,#F7F5F2 50%)}
 .lit-scroll:focus-visible{box-shadow:inset 0 0 0 2px #1E1C1F}
@@ -224,8 +226,8 @@
 <img class="lit-cover" src="octavia-cover.jpg" alt="Cover of L’Étrangeté de Mathilde T. et autres nouvelles by Gaël Octavia (Gallimard, 2025)" width="240" height="351" loading="lazy">
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
-<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">“Gardiens de mémoire” by Gaël Octavia</h3>
-<p style="margin: 0; color: #55505A; font-size: 15px">Literary translation · French into English · MA dissertation (grade 85)</p>
+<div class="type-wrap"><p class="type-label">Literary translation</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">“Gardiens de mémoire” by Gaël Octavia</h3></div>
+<p style="margin: 0; color: #55505A; font-size: 15px">French into English · MA dissertation (grade 85)</p>
 </div>
 <p style="margin: 0; color: #55505A; font-size: 15px">A literary translation project based on Martinican author Gaël Octavia’s short-story collection, exploring themes and experiences rooted in Martinican identity and culture. <span style="color: #77717A">From <i lang="fr">L’Étrangeté de Mathilde T. et autres nouvelles</i> (Gaël Octavia, 2025).</span></p>
 </div>
@@ -255,8 +257,8 @@
 <article class="card reveal lit-card" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
 <div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
-<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">“Gastronomie à Domme” · Le Guide du Périgord</h3>
-<p style="margin: 0; color: #55505A; font-size: 15px">Tourism translation · French into English · MA summative assessment (grade 82)</p>
+<div class="type-wrap"><p class="type-label">Tourism translation</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">“Gastronomie à Domme” · Le Guide du Périgord</h3></div>
+<p style="margin: 0; color: #55505A; font-size: 15px">French into English · MA summative assessment (grade 82)</p>
 </div>
 <p style="margin: 0; color: #55505A; font-size: 15px">A localised translation of a visitor’s guide article reviewing a restaurant in Domme, a medieval hilltop town in the Dordogne, adapted for English-speaking visitors. <span style="color: #77717A">Source: <a href="https://www.guide-du-perigord.com/fr/experiences/gourmande/article-gastronomie-a-domme-fraicheur-et-traditions-dans-l-assiette--228.html" target="_blank" rel="noopener" lang="fr">“Gastronomie à Domme : fraîcheur et traditions dans l’assiette !”</a>, Le Guide du Périgord.</span></p>
 </div>
@@ -284,8 +286,8 @@
      <img src="ad-original.jpg" alt="Original poster" style="width: 100%; height: auto; border-radius: 8px"> -->
 <article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
 <div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
-<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">[Advertisement: brand or campaign]</h3>
-<p style="margin: 0; color: #55505A; font-size: 15px">Advertising translation · Posters and images</p>
+<div class="type-wrap"><p class="type-label">Advertising translation</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">[Advertisement: brand or campaign]</h3></div>
+<p style="margin: 0; color: #55505A; font-size: 15px">Posters and images</p>
 </div>
 <div style="display: flex; flex-wrap: wrap">
 <figure style="margin: 0; flex: 1 1 320px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
@@ -306,7 +308,7 @@
 <!-- Sample 4: subtitling -->
 <article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
 <div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
-<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">Subtitling: <i>Un viaggio musicale nel tempo</i></h3>
+<div class="type-wrap"><p class="type-label">Subtitling</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px"><i>Un viaggio musicale nel tempo</i></h3></div>
 <p style="margin: 0; color: #55505A; font-size: 15px">TEDxTrento · Italian into English · Volunteer subtitles, TED Translators</p>
 </div>
 <div style="padding: 28px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
@@ -319,8 +321,8 @@
 
 <article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
 <div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
-<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">Machine vs me<span style="color: #C8355F">*</span></h3>
-<p style="margin: 0; color: #55505A; font-size: 15px">Post-editing a machine translation</p>
+<div class="type-wrap"><p class="type-label">Machine translation post-editing</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">Machine vs me<span style="color: #C8355F">*</span></h3></div>
+
 </div>
 <div style="padding: 28px">
 <div style="border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
