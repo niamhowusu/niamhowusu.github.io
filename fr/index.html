@@ -142,8 +142,12 @@ div:has(> .type-wrap){align-items:flex-end !important}
 .lit-more{display:none}
 @media (max-width: 700px){
   .lit-scroll{height:auto !important;min-height:0;overflow:visible}
-  .lit-card:not(.lit-open) .lit-scroll{display:none}
-  .lit-card:not(.lit-open) .lit-more{border-top:0;padding:16px 20px;color:#B04860}
+  .smp:not(.lit-open) .lit-scroll,.smp:not(.lit-open) .ad-figs{display:none !important}
+  .smp:not(.lit-open) .lit-more{padding:16px 20px;color:#B04860}
+  .lit-more{border-top:0 !important}
+  /* Open sample: the Hide button stays pinned under the menu while reading */
+  .smp{overflow:clip !important}
+  .lit-open .lit-more{position:sticky;top:var(--hdr, 90px);z-index:5;border-bottom:1px solid #E8E4DF !important;box-shadow:0 6px 12px -8px rgba(30,28,31,.25)}
   .lit-hint{display:none}
   .lit-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:14px 20px;border:0;border-top:1px solid #E8E4DF;background:#FFFFFF;color:#1E1C1F;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .lit-more svg{transition:transform .25s ease}
@@ -240,7 +244,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </div>
 
 <!-- Sample 1: literary -->
-<article class="card reveal lit-card" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
+<article class="card reveal lit-card smp" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
 <div class="lit-top lit-top-cover" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; align-items: flex-start; gap: 20px">
 <img class="lit-cover" src="../octavia-cover.jpg" alt="Couverture de L’Étrangeté de Mathilde T. et autres nouvelles de Gaël Octavia (Gallimard, 2025)" width="240" height="351" loading="lazy">
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px">
@@ -251,6 +255,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <p style="margin: 0; color: #55505A; font-size: 15px">Un projet de traduction littéraire à partir du recueil de nouvelles de l’autrice martiniquaise Gaël Octavia, qui explore des thèmes et des expériences ancrés dans l’identité et la culture martiniquaises. <span style="color: #77717A">Extrait de <i>L’Étrangeté de Mathilde T. et autres nouvelles</i> (Gaël Octavia, 2025).</span></p>
 </div>
 </div>
+<button class="lit-more" type="button" aria-expanded="false" data-more="Lire l’extrait ici" data-less="Masquer l’extrait"><span>Lire l’extrait ici</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="lit-scroll" tabindex="0" role="region" aria-label="Extrait : original français et traduction anglaise, côte à côte">
 <div class="lit-head" aria-hidden="true"><span>Original · français</span><span>Traduction · anglais</span></div>
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>Donc, c'est ta mère qui est japonaise, s'empressa-t-elle de conclure sans s'expliquer pour autant comment le fruit d'une idylle camerouno-nipponne avait pu donner un si fin connaisseur de son île.</p></div><div class="lit-en" lang="en"><p>“So, you are Japanese on your mother’s side,” she hastily concluded, not quite understanding how the fling between a Japanese woman and Cameroonian man could have possibly produced someone so knowledgeable about her island.</p></div></div>
@@ -265,7 +270,6 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>« Par chance, il existait un bout de France assez proche de la Dominique : ici. »</p></div><div class="lit-en" lang="en"><p>“Luckily for her, there was a little piece of France not far from Dominica: here.”</p></div></div>
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>Arrivée en Martinique, Kiko réalisa peut-être ce qu'elle avait fait. Son projet était accompli, mais elle avait un bébé sur les bras. Un bébé qui, au fond, ne l'intéressait pas. Kiko fut saisie de culpabilité.</p></div><div class="lit-en" lang="en"><p>Upon arriving in Martinique, Kiko may have realised what she’d done. Her mission was complete, but now she had a baby in her arms. A baby who, deep down, she had no interest in. Kiko was overcome with guilt.</p></div></div>
 </div>
-<button class="lit-more" type="button" aria-expanded="false" data-more="Lire l’extrait ici" data-less="Masquer l’extrait"><span>Lire l’extrait ici</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <p class="lit-hint">Faites défiler le cadre pour lire l’extrait <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
 <div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Note de la traductrice</p>
@@ -274,7 +278,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </article>
 
 <!-- Sample 2: tourism -->
-<article class="card reveal lit-card" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
+<article class="card reveal lit-card smp" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
 <div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
 <div class="type-wrap"><p class="type-label">Traduction touristique</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">« Gastronomie à Domme » · Le Guide du Périgord</h3></div>
@@ -282,6 +286,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </div>
 <p style="margin: 0; color: #55505A; font-size: 15px">Une traduction localisée d’un article de guide touristique consacré à un restaurant de Domme, bastide médiévale perchée au-dessus de la Dordogne, adaptée pour un public anglophone. <span style="color: #77717A">Source : <a href="https://www.guide-du-perigord.com/fr/experiences/gourmande/article-gastronomie-a-domme-fraicheur-et-traditions-dans-l-assiette--228.html" target="_blank" rel="noopener">« Gastronomie à Domme : fraîcheur et traditions dans l’assiette ! »</a>, Le Guide du Périgord.</span></p>
 </div>
+<button class="lit-more" type="button" aria-expanded="false" data-more="Lire l’extrait ici" data-less="Masquer l’extrait"><span>Lire l’extrait ici</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div class="lit-scroll" tabindex="0" role="region" aria-label="Extrait : original français et traduction anglaise, côte à côte">
 <div class="lit-head" aria-hidden="true"><span>Original · français</span><span>Traduction · anglais</span></div>
 <div class="lit-row lit-row-title"><div class="lit-fr" lang="fr"><p>Un bon restaurant, pour toutes les occasions, toute l'année.</p></div><div class="lit-en" lang="en"><p>The restaurant for any occasion, all year round.</p></div></div>
@@ -293,7 +298,6 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>La cuisine de Cabanoix et Châtaignes est un reflet du lieu : elle emprunte au terroir du Périgord tout le cachet, le charme et les traditions des produits nobles : le foie gras, les truffes, les châtaignes, les noix, les bons vins, les viandes racées et suaves …</p></div><div class="lit-en" lang="en"><p>The historic setting of the Cabanoix et Châtaignes is perfectly reflected in their dishes. They take all the character and charm of traditional and top-quality produce taken straight from the soil of Périgord and put straight onto your plate, such as foie-gras (that’s fattened duck or goose liver - a French delicacy!), truffles, chestnuts, walnuts, fine wines, and locally bred meats.</p></div></div>
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>Vous viendrez ici pour découvrir une cuisine originale, empreinte de la touche pétillante d’originalité de la jeunesse … La jeunesse ? Oui, car l’équipe en salle et en cuisine est moderne, dynamique et pimpante !</p></div><div class="lit-en" lang="en"><p>So, come here if you want to discover an original and youthful spin on traditional Périgord cuisine. Youthful, you say? That’s right - the modern and energetic team here are serving up fresh ideas (and even fresher flavours)!</p></div></div>
 </div>
-<button class="lit-more" type="button" aria-expanded="false" data-more="Lire l’extrait ici" data-less="Masquer l’extrait"><span>Lire l’extrait ici</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <p class="lit-hint">Faites défiler le cadre pour lire l’extrait <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
 <div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Note de la traductrice</p>
@@ -302,7 +306,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </article>
 
 <!-- Sample 3: advertising (posters) -->
-<article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
+<article class="card reveal smp" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
 <div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
 <div class="type-wrap"><p class="type-label">Traduction publicitaire</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">Biocoop et Synadis Bio : « Vous trouvez ça idiot ? »</h3></div>
@@ -311,7 +315,8 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <p style="margin: 0; color: #55505A; font-size: 15px">Transcréation d’une campagne française de 2019 contre les serres chauffées : affiches et visuels promotionnels adaptés pour un public britannique.</p>
 <p style="margin: 0; color: #77717A; font-size: 14px"><span style="font-weight: 600; color: #55505A">Consigne :</span> <i>« Proposer une transcréation de la campagne, avec une adaptation poussée au public cible, que le responsable de la transcréation pourra présenter au client. »</i></p>
 </div>
-<div style="display: flex; flex-wrap: wrap">
+<button class="lit-more" type="button" aria-expanded="false" data-more="Voir l’exemple ici" data-less="Masquer l’exemple"><span>Voir l’exemple ici</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="ad-figs" style="display: flex; flex-wrap: wrap">
 <figure lang="fr" style="margin: 0; flex: 1 1 320px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <figcaption lang="fr" style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #77717A">Original · français</figcaption>
 <img src="../ad-original.jpg" alt="Affiche originale en français : un court dialogue sur un trajet en voiture jusqu’à la boulangerie, avec une tomate et la phrase « Vous trouvez ça idiot ? »" width="412" height="410" loading="lazy" style="width: 100%; max-width: 420px; height: auto; align-self: center; border: 1px solid #E8E4DF; border-radius: 8px; background: #FFFFFF">
@@ -577,7 +582,7 @@ document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.cl
 /* Phones: "Read sample here" opens the extract; "Hide sample" closes it and brings the card back into view */
 (function(){
   document.querySelectorAll('.lit-more').forEach(function(b){
-    var card=b.closest('.lit-card');
+    var card=b.closest('.smp');
     b.addEventListener('click',function(){
       var open=card.classList.toggle('lit-open');
       b.setAttribute('aria-expanded',open);
@@ -596,7 +601,7 @@ document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.cl
     var hdr=document.querySelector('header'), top=0;
     if(hdr && getComputedStyle(hdr).position==='sticky') top=hdr.offsetHeight;
     cards.forEach(function(card){
-      var box=card.querySelector('.lit-scroll');
+      var box=card.querySelector('.lit-scroll'); if(!box) return;
       var rest=card.offsetHeight-box.offsetHeight;
       box.style.height=Math.max(240, window.innerHeight-top-32-rest)+'px';
     });
