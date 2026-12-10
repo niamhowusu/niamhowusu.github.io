@@ -504,11 +504,10 @@ div:has(> .type-wrap){align-items:flex-end !important}
         f.setAttribute('tabindex', '0');
         var card = w.closest('article'), why = card && card.querySelectorAll('.mt-why > li')[i];
         function set(v) { f.classList.toggle('on', v); w.querySelectorAll('[data-i="' + i + '"]').forEach(function (e) { e.classList.toggle('on', v); }); if (why) why.classList.toggle('glow', v); }
+        /* Once shown (hover, keyboard focus or click), a correction stays shown; on touch screens a second tap hides it */
         f.addEventListener('mouseenter', function () { if (!touch) set(true); });
-        f.addEventListener('mouseleave', function () { if (!touch) set(false); });
         f.addEventListener('focus', function () { if (!touch) set(true); });
-        f.addEventListener('blur', function () { if (!touch) set(false); });
-        f.addEventListener('click', function () { set(!f.classList.contains('on')); });
+        f.addEventListener('click', function () { if (touch) set(!f.classList.contains('on')); else set(true); });
       });
     });
   }
