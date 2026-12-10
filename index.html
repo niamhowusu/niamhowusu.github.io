@@ -138,11 +138,12 @@ div:has(> .type-wrap){align-items:flex-end !important}
   .lit-top p{font-size:13px !important;line-height:1.45}
   .lit-note p+p{font-size:14px !important;line-height:1.45}
 }
-/* Phones: show the opening of each extract, with a button to reveal the whole text (no inner scrolling) */
+/* Phones: the extract is hidden behind a button that opens the whole text (no inner scrolling) */
 .lit-more{display:none}
 @media (max-width: 700px){
   .lit-scroll{height:auto !important;min-height:0;overflow:visible}
-  .lit-card:not(.lit-open) .lit-row:nth-child(n+4){display:none}
+  .lit-card:not(.lit-open) .lit-scroll{display:none}
+  .lit-card:not(.lit-open) .lit-more{border-top:0;padding:16px 20px;color:#B04860}
   .lit-hint{display:none}
   .lit-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:14px 20px;border:0;border-top:1px solid #E8E4DF;background:#FFFFFF;color:#1E1C1F;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .lit-more svg{transition:transform .25s ease}
@@ -270,7 +271,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>« Par chance, il existait un bout de France assez proche de la Dominique : ici. »</p></div><div class="lit-en" lang="en"><p>“Luckily for her, there was a little piece of France not far from Dominica: here.”</p></div></div>
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>Arrivée en Martinique, Kiko réalisa peut-être ce qu'elle avait fait. Son projet était accompli, mais elle avait un bébé sur les bras. Un bébé qui, au fond, ne l'intéressait pas. Kiko fut saisie de culpabilité.</p></div><div class="lit-en" lang="en"><p>Upon arriving in Martinique, Kiko may have realised what she’d done. Her mission was complete, but now she had a baby in her arms. A baby who, deep down, she had no interest in. Kiko was overcome with guilt.</p></div></div>
 </div>
-<button class="lit-more" type="button" aria-expanded="false" data-more="Read the full extract" data-less="Show less"><span>Read the full extract</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button class="lit-more" type="button" aria-expanded="false" data-more="Read sample here" data-less="Hide sample"><span>Read sample here</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <p class="lit-hint">Scroll within the box to read the extract <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
 <div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Translator’s note</p>
@@ -298,7 +299,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>La cuisine de Cabanoix et Châtaignes est un reflet du lieu : elle emprunte au terroir du Périgord tout le cachet, le charme et les traditions des produits nobles : le foie gras, les truffes, les châtaignes, les noix, les bons vins, les viandes racées et suaves …</p></div><div class="lit-en" lang="en"><p>The historic setting of the Cabanoix et Châtaignes is perfectly reflected in their dishes. They take all the character and charm of traditional and top-quality produce taken straight from the soil of Périgord and put straight onto your plate, such as foie-gras (that’s fattened duck or goose liver - a French delicacy!), truffles, chestnuts, walnuts, fine wines, and locally bred meats.</p></div></div>
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>Vous viendrez ici pour découvrir une cuisine originale, empreinte de la touche pétillante d’originalité de la jeunesse … La jeunesse ? Oui, car l’équipe en salle et en cuisine est moderne, dynamique et pimpante !</p></div><div class="lit-en" lang="en"><p>So, come here if you want to discover an original and youthful spin on traditional Périgord cuisine. Youthful, you say? That’s right - the modern and energetic team here are serving up fresh ideas (and even fresher flavours)!</p></div></div>
 </div>
-<button class="lit-more" type="button" aria-expanded="false" data-more="Read the full extract" data-less="Show less"><span>Read the full extract</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button class="lit-more" type="button" aria-expanded="false" data-more="Read sample here" data-less="Hide sample"><span>Read sample here</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <p class="lit-hint">Scroll within the box to read the extract <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
 <div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Translator’s note</p>
@@ -587,7 +588,7 @@ l.addEventListener('touchstart',function(e){e.preventDefault();l.classList.toggl
 document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.classList.remove('zoom')},{passive:true});})();
 </script>
 <script>
-/* Phones: "Read the full extract" opens the rest of the extract; "Show less" closes it and brings the card back into view */
+/* Phones: "Read sample here" opens the rest of the extract; "Hide sample" closes it and brings the card back into view */
 (function(){
   document.querySelectorAll('.lit-more').forEach(function(b){
     var card=b.closest('.lit-card');
