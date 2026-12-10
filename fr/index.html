@@ -84,7 +84,7 @@
 .logo img{position:absolute;top:0;left:0;z-index:20;display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #E8E4DF;background:#FFFFFF;transition:width .25s ease,height .25s ease,box-shadow .25s ease}
 .logo:hover img,.logo.zoom img{width:120px;height:120px;box-shadow:0 0 0 1px #E8E4DF,0 10px 28px rgba(30,28,31,.16)}
 @media (prefers-reduced-motion: reduce){.logo img{transition:none}}
-/* Literary extract: card fits the viewport (heading and note stay visible); the text scrolls inside */
+/* Sample extracts: card fits the viewport (heading and note stay visible); the text scrolls inside */
 .lit-scroll{height:60vh;min-height:240px;overflow-y:auto;overscroll-behavior:contain;outline:none;background:linear-gradient(90deg,#FFFFFF 50%,#F7F5F2 50%)}
 .lit-scroll:focus-visible{box-shadow:inset 0 0 0 2px #1E1C1F}
 .lit-head{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #E8E4DF;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
@@ -99,6 +99,13 @@
 .lit-haiku{font-style:italic;padding-left:20px;border-left:2px solid #E9A3B3}
 .lit-hint{margin:0;padding:8px 28px;border-top:1px solid #E8E4DF;font-size:13px;color:#77717A;display:flex;align-items:center;gap:6px}
 @media (prefers-reduced-motion: no-preference){.card.lit-card:hover{transform:none}}
+.lit-row-title p{font-weight:500;font-size:19px}
+.lit-fig{margin:0;display:flex;flex-direction:column;gap:6px;max-width:300px}
+.lit-row-figs>div{gap:18px}
+.lit-img{aspect-ratio:3/2;border-radius:8px;background:#E9EAE6;border:1.5px dashed #B8BBB4;display:flex;align-items:center;justify-content:center;color:#77717A;font-size:14px}
+.lit-fig img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+.lit-fig figcaption{font-size:14px;line-height:1.4;font-style:italic;color:#55505A}
+@media (max-width: 700px){.lit-fig{max-width:240px}.lit-row-title p{font-size:17px}}
 @media (max-width: 700px){
   .lit-scroll{background:#FFFFFF}
   .lit-head{display:none}
@@ -233,24 +240,31 @@
 </div>
 </article>
 
-<article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
-<div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
-<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">[Texte touristique : titre]</h3>
-<p style="margin: 0; color: #55505A; font-size: 15px">Traduction touristique · [p. ex. guide de visite]</p>
+<!-- Sample 2: tourism -->
+<article class="card reveal lit-card" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
+<div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
+<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">« Gastronomie à Domme » · Le Guide du Périgord</h3>
+<p style="margin: 0; color: #55505A; font-size: 15px">Traduction touristique · Français vers anglais · Évaluation de master (note : 82)</p>
 </div>
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex: 1 1 320px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #77717A">Original · [français ou italien]</p>
-<p style="margin: 0">[Texte source]</p>
+<p style="margin: 0; color: #55505A; font-size: 15px">Une traduction localisée d’un article de guide touristique consacré à un restaurant de Domme, bastide médiévale perchée au-dessus de la Dordogne, adaptée pour un public anglophone. <span style="color: #77717A">Source : <a href="https://www.guide-du-perigord.com/fr/experiences/gourmande/article-gastronomie-a-domme-fraicheur-et-traditions-dans-l-assiette--228.html" target="_blank" rel="noopener">« Gastronomie à Domme : fraîcheur et traditions dans l’assiette ! »</a>, Le Guide du Périgord.</span></p>
 </div>
-<div style="flex: 1 1 320px; padding: 28px; background: #F7F5F2; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1E1C1F">Traduction · anglais</p>
-<p style="margin: 0">[Traduction]</p>
+<div class="lit-scroll" tabindex="0" role="region" aria-label="Extrait : original français et traduction anglaise, côte à côte">
+<div class="lit-head" aria-hidden="true"><span>Original · français</span><span>Traduction · anglais</span></div>
+<div class="lit-row lit-row-title"><div class="lit-fr" lang="fr"><p>Un bon restaurant, pour toutes les occasions, toute l'année.</p></div><div class="lit-en" lang="en"><p>The restaurant for any occasion, all year round.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Qui a dit que les bonnes tables ne sont réservées qu’aux grandes occasions !? Pas moi, qui suis une fine gastronome, amoureuse du Périgord et de sa bonne chère.</p></div><div class="lit-en" lang="en"><p>Who says you need to wait for a special occasion to enjoy a great meal?! As something of a foodie and lover of Périgord cuisine myself - not me!</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Passez la grille de Cabanoix et Châtaignes, entrez dans le joli patio cosy et intimiste, installez-vous sur la coursive et son escalier en bois …</p></div><div class="lit-en" lang="en"><p>As you enter through the restaurant’s main gate, you’ll find yourself in the cosy, intimate surroundings of their stunning outdoor terrace. Take a seat here on the wooden walkway, featuring the old staircase, crafted entirely from traditional timber.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Vous préférez aller à l’intérieur ? La salle toute en pierres de taille claire et élégante vous invite à prendre place. Des alcôves vous attendent pour un dîner romantique, des grandes tablées pour un déjeuner de famille …</p></div><div class="lit-en" lang="en"><p>Or, if you’d rather dine indoors, the elegantly rustic interior is just as inviting! Whether you’re after a cosy nook for a romantic dinner for two, or a spacious table fit for a family feast, there’s a spot for everyone.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Les bouteilles de bons crus se font décors muraux, pour votre plaisir et l’éveil de vos sens ! Il fait encore bon, je m’installe dehors.</p></div><div class="lit-en" lang="en"><p>The walls are adorned with bottles of fine wine - a feast for the eyes and your tastebuds! Since the weather is still nice out, I’ll be taking a seat out on the terrace.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Cet ensemble date du XVIe/XVIIe siècle, le cachet du lieu offre une atmosphère paisible et raffinée, tout en faisant la part belle au côté rustique de ces matériaux nobles : le bois, la pierre …</p></div><div class="lit-en" lang="en"><p>Steeped in history dating back to the 16th/17th centuries, this charming spot exudes serenity and sophistication, while showcasing the rustic beauty of Domme’s authentic timbered architecture and famous golden stone buildings.</p></div></div>
+<div class="lit-row lit-row-figs"><div class="lit-fr" lang="fr"><figure class="lit-fig"><div class="lit-img" role="img" aria-label="Photo à venir">[Photo à venir 1]</div><figcaption>Un agréable espace extérieur</figcaption></figure><figure class="lit-fig"><div class="lit-img" role="img" aria-label="Photo à venir">[Photo à venir 2]</div><figcaption>Un espace cosy</figcaption></figure><figure class="lit-fig"><div class="lit-img" role="img" aria-label="Photo à venir">[Photo à venir 3]</div><figcaption>Le maître des lieux ?</figcaption></figure></div><div class="lit-en" lang="en"><figure class="lit-fig"><div class="lit-img" role="img" aria-label="Photo à venir">[Photo à venir 1]</div><figcaption>A lovely spot on the terrace.</figcaption></figure><figure class="lit-fig"><div class="lit-img" role="img" aria-label="Photo à venir">[Photo à venir 2]</div><figcaption>How cosy!</figcaption></figure><figure class="lit-fig"><div class="lit-img" role="img" aria-label="Photo à venir">[Photo à venir 3]</div><figcaption>The real boss around here.</figcaption></figure></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>La cuisine de Cabanoix et Châtaignes est un reflet du lieu : elle emprunte au terroir du Périgord tout le cachet, le charme et les traditions des produits nobles : le foie gras, les truffes, les châtaignes, les noix, les bons vins, les viandes racées et suaves …</p></div><div class="lit-en" lang="en"><p>The historic setting of the Cabanoix et Châtaignes is perfectly reflected in their dishes. They take all the character and charm of traditional and top-quality produce taken straight from the soil of Périgord and put straight onto your plate, such as foie-gras (that’s fattened duck or goose liver - a French delicacy!), truffles, chestnuts, walnuts, fine wines, and locally bred meats.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Vous viendrez ici pour découvrir une cuisine originale, empreinte de la touche pétillante d’originalité de la jeunesse … La jeunesse ? Oui, car l’équipe en salle et en cuisine est moderne, dynamique et pimpante !</p></div><div class="lit-en" lang="en"><p>So, come here if you want to discover an original and youthful spin on traditional Périgord cuisine. Youthful, you say? That’s right - the modern and energetic team here are serving up fresh ideas (and even fresher flavours)!</p></div></div>
 </div>
-</div>
-<div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
+<p class="lit-hint">Faites défiler le cadre pour lire l’extrait <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
+<div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Note de la traductrice</p>
-<p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">[Une phrase sur un choix de traduction, p. ex. comment vous avez conservé un jeu de mots ou adapté une référence culturelle.]</p>
+<p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">Le texte a été localisé pour un nouveau public : l’humour, le ton et le registre ont été adaptés aux visiteurs anglophones. De courts ajouts expliquent des spécialités locales qu’ils ne connaissent peut-être pas, comme le foie gras, et une formulation idiomatique plutôt que littérale garantit une lecture naturelle.</p>
 </div>
 </article>
 
@@ -495,15 +509,17 @@ l.addEventListener('touchstart',function(e){e.preventDefault();l.classList.toggl
 document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.classList.remove('zoom')},{passive:true});})();
 </script>
 <script>
-/* Literary extract: size the scrolling box so the whole card (heading, extract, translator's note) fits the screen */
+/* Sample extracts: size each scrolling box so the whole card (heading, extract, translator's note) fits the screen */
 (function(){
-  var card=document.querySelector('.lit-card'); if(!card) return;
-  var box=card.querySelector('.lit-scroll');
+  var cards=document.querySelectorAll('.lit-card'); if(!cards.length) return;
   function fit(){
     var hdr=document.querySelector('header'), top=0;
     if(hdr && getComputedStyle(hdr).position==='sticky') top=hdr.offsetHeight;
-    var rest=card.offsetHeight-box.offsetHeight;
-    box.style.height=Math.max(240, window.innerHeight-top-32-rest)+'px';
+    cards.forEach(function(card){
+      var box=card.querySelector('.lit-scroll');
+      var rest=card.offsetHeight-box.offsetHeight;
+      box.style.height=Math.max(240, window.innerHeight-top-32-rest)+'px';
+    });
   }
   fit(); window.addEventListener('resize',fit);
   if(document.fonts) document.fonts.ready.then(fit);
