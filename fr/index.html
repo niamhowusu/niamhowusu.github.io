@@ -18,7 +18,7 @@
   body { margin: 0; }
   a { color: #1E1C1F; }
   a:hover { color: #B04860; }
-  [id] { scroll-margin-top: 104px; }
+  [id] { scroll-margin-top: calc(var(--hdr, 80px) + 24px); }
   #top { scroll-margin-top: 0; }
 .mq-row{display:flex;width:max-content}.mq-row span{padding-right:0.25em}
 @keyframes mq-l{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -33,7 +33,7 @@
   .stamp{transition:transform .25s ease}
   .stamp:hover{transform:rotate(0deg) translateY(-4px) !important}
 }
-@media (min-width: 701px){#about{scroll-margin-top:88px}}
+@media (min-width: 701px){#about{scroll-margin-top:calc(var(--hdr, 80px) + 8px)}}
 @media (max-width: 700px){header{position:static !important}[id]{scroll-margin-top:16px}}
 @media (max-width: 520px){.mt{font-size:16px !important}}
 .mt-wrap{position:relative}
@@ -356,7 +356,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <div style="flex: 1.5 1 440px; padding: 24px 20px; background: #FAF9F7">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px"><p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #77717A">Sortie automatique</p><p style="margin: 0; font-size: 13px; color: #77717A">Survolez ou touchez une expression surlignée</p></div>
 <div class="mt-wrap v-hl">
-<p class="mt" lang="en" style="margin: 0; font-size: 18px; line-height: 1.7"><span class="fix" data-n="1"><del>Egalitarian grammar</del><ins>Gender-inclusive language</ins></span><span class="pen-n mt-num" aria-hidden="true">1</span> in French <span class="fix" data-n="2"><del>manifests itself notably through</del><ins>is most visible in</ins></span><span class="pen-n mt-num" aria-hidden="true">2</span> the use of the middle dot, as in the sentence: <span class="fix" data-n="3"><del>“voter-r·ess have elected their representativ·es to the chamber.”</del><ins>keep the French</ins></span><span class="pen-n mt-num" aria-hidden="true">3</span></p>
+<p class="mt" lang="en" style="margin: 0; font-size: 18px; line-height: 1.7"><span class="fix" data-n="1"><del>Egalitarian grammar</del><ins>Gender-inclusive language</ins></span><span class="pen-n mt-num" aria-hidden="true">1</span> in French <span class="fix" data-n="2"><del>manifests itself notably through</del><ins>is most visible in</ins></span><span class="pen-n mt-num" aria-hidden="true">2</span> the use of the middle dot, as in the sentence: <span class="fix" data-n="3" data-noq><del>“voter-r·ess have elected their representativ·es to the chamber.”</del><ins>keep the French!</ins></span><span class="pen-n mt-num" aria-hidden="true">3</span></p>
 <div class="mt-margin" aria-hidden="true"></div>
 <svg class="mt-arrows" aria-hidden="true"></svg>
 </div>
@@ -455,7 +455,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
         }
         var note = document.createElement('div');
         note.className = 'mt-note'; note.setAttribute('data-i', i);
-        note.innerHTML = '<span class="pen-n">' + (i + 1) + '</span>'; note.appendChild(document.createTextNode(f.querySelector('ins').textContent));
+        note.innerHTML = '<span class="pen-n">' + (i + 1) + '</span>'; var t = f.querySelector('ins').textContent.replace(/ (\S{1,3})$/, '\u00A0$1'); note.appendChild(document.createTextNode(f.hasAttribute('data-noq') ? t : '\u201C' + t + '\u201D'));
         note.style.transform = 'rotate(' + [-3, 1.5, -1, 2.5, -2][i % 5] + 'deg)'; note.style.left = (J[0] + 4) + 'px';
         margin.appendChild(note);
         var h = note.offsetHeight, top = r.top - wr.top + r.height / 2 - h / 2;
@@ -572,6 +572,13 @@ document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.cl
   }
   fit(); window.addEventListener('resize',fit);
   if(document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+(function () {
+  var h = document.querySelector('header');
+  function set() { document.documentElement.style.setProperty('--hdr', (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'); }
+  set(); window.addEventListener('resize', set); window.addEventListener('load', set);
 })();
 </script>
 </body>
