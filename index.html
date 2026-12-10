@@ -34,7 +34,7 @@
   .stamp:hover{transform:rotate(0deg) translateY(-4px) !important}
 }
 @media (min-width: 701px){#about{scroll-margin-top:calc(var(--hdr, 80px) + 8px)}}
-@media (max-width: 700px){header{position:static !important}[id]{scroll-margin-top:16px}}
+@media (max-width: 700px){header > div{padding:8px 20px !important;gap:0 16px !important}header .mainnav{gap:0 18px !important;font-size:14.5px !important}header .mainnav a{padding:7px 0 !important}header .lang > *{min-height:36px !important}[id]{scroll-margin-top:calc(var(--hdr, 90px) + 12px)}section.hero{min-height:calc(100svh - var(--hdr, 90px))}}
 @media (max-width: 520px){.mt{font-size:16px !important}}
 .mt-wrap{position:relative}
 .mt-wrap.mt-wide{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,30%,170px);column-gap:28px}
@@ -137,6 +137,18 @@ div:has(> .type-wrap){align-items:flex-end !important}
   .lit-top h3{font-size:18px !important}
   .lit-top p{font-size:13px !important;line-height:1.45}
   .lit-note p+p{font-size:14px !important;line-height:1.45}
+}
+/* Phones: the extract is hidden behind a button that opens the whole text (no inner scrolling) */
+.lit-more{display:none}
+@media (max-width: 700px){
+  .lit-scroll{height:auto !important;min-height:0;overflow:visible}
+  .lit-card:not(.lit-open) .lit-scroll{display:none}
+  .lit-card:not(.lit-open) .lit-more{border-top:0;padding:16px 20px;color:#B04860}
+  .lit-hint{display:none}
+  .lit-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:14px 20px;border:0;border-top:1px solid #E8E4DF;background:#FFFFFF;color:#1E1C1F;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lit-more svg{transition:transform .25s ease}
+  .lit-open .lit-more svg{transform:rotate(180deg)}
+  .lit-more:focus-visible{outline:2px solid #1E1C1F;outline-offset:-4px}
 }
 </style>
 </head>
@@ -259,6 +271,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>« Par chance, il existait un bout de France assez proche de la Dominique : ici. »</p></div><div class="lit-en" lang="en"><p>“Luckily for her, there was a little piece of France not far from Dominica: here.”</p></div></div>
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>Arrivée en Martinique, Kiko réalisa peut-être ce qu'elle avait fait. Son projet était accompli, mais elle avait un bébé sur les bras. Un bébé qui, au fond, ne l'intéressait pas. Kiko fut saisie de culpabilité.</p></div><div class="lit-en" lang="en"><p>Upon arriving in Martinique, Kiko may have realised what she’d done. Her mission was complete, but now she had a baby in her arms. A baby who, deep down, she had no interest in. Kiko was overcome with guilt.</p></div></div>
 </div>
+<button class="lit-more" type="button" aria-expanded="false" data-more="Read sample here" data-less="Hide sample"><span>Read sample here</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <p class="lit-hint">Scroll within the box to read the extract <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
 <div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Translator’s note</p>
@@ -286,6 +299,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>La cuisine de Cabanoix et Châtaignes est un reflet du lieu : elle emprunte au terroir du Périgord tout le cachet, le charme et les traditions des produits nobles : le foie gras, les truffes, les châtaignes, les noix, les bons vins, les viandes racées et suaves …</p></div><div class="lit-en" lang="en"><p>The historic setting of the Cabanoix et Châtaignes is perfectly reflected in their dishes. They take all the character and charm of traditional and top-quality produce taken straight from the soil of Périgord and put straight onto your plate, such as foie-gras (that’s fattened duck or goose liver - a French delicacy!), truffles, chestnuts, walnuts, fine wines, and locally bred meats.</p></div></div>
 <div class="lit-row"><div class="lit-fr" lang="fr"><p>Vous viendrez ici pour découvrir une cuisine originale, empreinte de la touche pétillante d’originalité de la jeunesse … La jeunesse ? Oui, car l’équipe en salle et en cuisine est moderne, dynamique et pimpante !</p></div><div class="lit-en" lang="en"><p>So, come here if you want to discover an original and youthful spin on traditional Périgord cuisine. Youthful, you say? That’s right - the modern and energetic team here are serving up fresh ideas (and even fresher flavours)!</p></div></div>
 </div>
+<button class="lit-more" type="button" aria-expanded="false" data-more="Read sample here" data-less="Hide sample"><span>Read sample here</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <p class="lit-hint">Scroll within the box to read the extract <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
 <div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Translator’s note</p>
@@ -491,16 +505,18 @@ div:has(> .type-wrap){align-items:flex-end !important}
       w.querySelectorAll('.fix.on').forEach(function (f) { var g = svg.querySelector('[data-i="' + [].indexOf.call(w.querySelectorAll('.fix'), f) + '"]'); if (g) g.classList.add('on'); });
     });
   }
+  var touch = false;  /* on touch screens a tap toggles a correction, and the others stay shown */
+  document.addEventListener('touchstart', function () { touch = true; }, { passive: true, capture: true });
   function hook() {
     document.querySelectorAll('.mt-wrap').forEach(function (w) {
       w.querySelectorAll('.fix').forEach(function (f, i) {
         f.setAttribute('tabindex', '0');
         var card = w.closest('article'), why = card && card.querySelectorAll('.mt-why > li')[i];
         function set(v) { f.classList.toggle('on', v); w.querySelectorAll('[data-i="' + i + '"]').forEach(function (e) { e.classList.toggle('on', v); }); if (why) why.classList.toggle('glow', v); }
-        f.addEventListener('mouseenter', function () { set(true); });
-        f.addEventListener('mouseleave', function () { set(false); });
-        f.addEventListener('focus', function () { set(true); });
-        f.addEventListener('blur', function () { set(false); });
+        f.addEventListener('mouseenter', function () { if (!touch) set(true); });
+        f.addEventListener('mouseleave', function () { if (!touch) set(false); });
+        f.addEventListener('focus', function () { if (!touch) set(true); });
+        f.addEventListener('blur', function () { if (!touch) set(false); });
         f.addEventListener('click', function () { set(!f.classList.contains('on')); });
       });
     });
@@ -572,10 +588,25 @@ l.addEventListener('touchstart',function(e){e.preventDefault();l.classList.toggl
 document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.classList.remove('zoom')},{passive:true});})();
 </script>
 <script>
+/* Phones: "Read sample here" opens the rest of the extract; "Hide sample" closes it and brings the card back into view */
+(function(){
+  document.querySelectorAll('.lit-more').forEach(function(b){
+    var card=b.closest('.lit-card');
+    b.addEventListener('click',function(){
+      var open=card.classList.toggle('lit-open');
+      b.setAttribute('aria-expanded',open);
+      b.querySelector('span').textContent=b.getAttribute(open?'data-less':'data-more');
+      if(!open){var h=document.querySelector('header'),hb=h?h.getBoundingClientRect().bottom:0,t=card.getBoundingClientRect().top;if(t<hb)window.scrollBy(0,t-hb-12);}
+    });
+  });
+})();
+</script>
+<script>
 /* Sample extracts: size each scrolling box so the whole card (heading, extract, translator's note) fits the screen */
 (function(){
   var cards=document.querySelectorAll('.lit-card'); if(!cards.length) return;
   function fit(){
+    if(window.innerWidth<=700) return;
     var hdr=document.querySelector('header'), top=0;
     if(hdr && getComputedStyle(hdr).position==='sticky') top=hdr.offsetHeight;
     cards.forEach(function(card){
