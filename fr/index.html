@@ -68,6 +68,11 @@
 .hero > div:not([aria-hidden]){width:calc(100% - 64px)}
 .hero-mq{top:50% !important;transform:translateY(-78%)}
 .scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#77717A;text-decoration:none}
+.skip-cue{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#77717A;font-size:15px;font-weight:500;text-decoration:none}
+.skip-cue:hover{color:#1E1C1F}
+.skip-cue-arrow{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1.5px solid #D6D1CB;border-radius:50%}
+.skip-cue:hover .skip-cue-arrow{border-color:#1E1C1F}
+@media (prefers-reduced-motion: no-preference){.skip-cue-arrow svg{animation:cue 2.4s ease-in-out infinite}}
 .scroll-cue:hover{color:#1E1C1F}
 @media (prefers-reduced-motion: no-preference){.scroll-cue svg{animation:cue 2.4s ease-in-out infinite}}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
@@ -211,8 +216,9 @@ div:has(> .type-wrap){align-items:flex-end !important}
 
 <section>
 <div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px">
 <h2 id="samples" style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 38px; letter-spacing: -0.01em">Exemples</h2>
+<a href="#about" class="skip-cue" aria-label="Passer les exemples et aller à la section À propos">Passer à À propos<span class="skip-cue-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></a>
 </div>
 
 <!-- Sample 1: literary -->
@@ -359,6 +365,10 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #77717A">Pourquoi je l’ai modifié</p>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #3D3840"><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">1</span><span><b style="font-weight: 600">Terminologie.</b> « Egalitarian grammar » est un calque absent des corpus anglais ; « gender-inclusive language » est le terme consacré.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">2</span><span><b style="font-weight: 600">Grammaire.</b> Le verbe pronominal (<i>se manifeste</i>) donne une construction peu naturelle en anglais.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">3</span><span><b style="font-weight: 600">Fonction.</b> La phrase d’exemple illustre le fonctionnement de la grammaire française : elle reste donc en français.</span></li></ol>
 </div>
+</div>
+<div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Note de la traductrice</p>
+<p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">Mes recherches ont montré que la traduction automatique et l’IA traitent la terminologie spécialisée et contemporaine de façon inégale. Je les considère comme un premier jet, jamais comme le mot de la fin : la recherche et la post-édition humaines garantissent l’exactitude de la traduction.</p>
 </div>
 </article>
 </div>
