@@ -374,7 +374,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </div>
 <div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Note de la traductrice</p>
-<p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">Mes recherches ont montré que la traduction automatique et l’IA traitent la terminologie spécialisée et contemporaine de façon inégale. Je les considère comme un premier jet, jamais comme le mot de la fin : la recherche et la post-édition humaines garantissent l’exactitude de la traduction.</p>
+<p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">Mes recherches ont montré que la traduction automatique et l’IA traitent la terminologie spécialisée et contemporaine de façon inégale. Je les considère comme un premier jet, jamais comme le mot de la fin : la recherche, la gestion terminologique et la post-édition humaine garantissent l’exactitude de la traduction finale.</p>
 </div>
 </article>
 </div>
@@ -579,6 +579,35 @@ document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.cl
   var h = document.querySelector('header');
   function set() { document.documentElement.style.setProperty('--hdr', (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'); }
   set(); window.addEventListener('resize', set); window.addEventListener('load', set);
+})();
+</script>
+<script>
+(function () {
+  // Jump links scroll without adding #section to the address, so reopening the site starts at the top.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // Always open on the top of the page, even from an old address ending in #services, #about, etc.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0); window.addEventListener('load', function () { window.scrollTo(0, 0); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = a.getAttribute('href').slice(1), t = id ? document.getElementById(id) : null;
+    if (!t) return;
+    e.preventDefault();
+    var sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (id === 'top') window.scrollTo({ top: 0, behavior: sm }); else t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    // If anything above shifted while scrolling, settle the heading just below the header.
+    if (id !== 'top') {
+      var done = false, fix = function () {
+        if (done) return; done = true;
+        var h = document.querySelector('header'), hb = h && getComputedStyle(h).position === 'sticky' ? h.getBoundingClientRect().bottom : 0;
+        var want = hb ? hb + (id === 'about' ? 8 : 24) : 16, off = t.getBoundingClientRect().top - want;
+        if (Math.abs(off) > 4) window.scrollBy(0, off);
+      };
+      window.addEventListener('scrollend', fix, { once: true }); setTimeout(fix, 1500);
+    }
+  });
 })();
 </script>
 </body>
