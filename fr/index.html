@@ -585,10 +585,9 @@ document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.cl
 (function () {
   // Jump links scroll without adding #section to the address, so reopening the site starts at the top.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  var reload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
-  if (location.hash && reload) history.replaceState(null, '', location.pathname + location.search);
-  if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', function () { if (!location.hash) window.scrollTo(0, 0); }); }
+  // Always open on the top of the page, even from an old address ending in #services, #about, etc.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0); window.addEventListener('load', function () { window.scrollTo(0, 0); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
