@@ -84,6 +84,37 @@
 .logo img{position:absolute;top:0;left:0;z-index:20;display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #E8E4DF;background:#FFFFFF;transition:width .25s ease,height .25s ease,box-shadow .25s ease}
 .logo:hover img,.logo.zoom img{width:120px;height:120px;box-shadow:0 0 0 1px #E8E4DF,0 10px 28px rgba(30,28,31,.16)}
 @media (prefers-reduced-motion: reduce){.logo img{transition:none}}
+/* Literary extract: card fits the viewport (heading and note stay visible); the text scrolls inside */
+.lit-scroll{height:60vh;min-height:240px;overflow-y:auto;overscroll-behavior:contain;outline:none;background:linear-gradient(90deg,#FFFFFF 50%,#F7F5F2 50%)}
+.lit-scroll:focus-visible{box-shadow:inset 0 0 0 2px #1E1C1F}
+.lit-head{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #E8E4DF;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.lit-head span{padding:12px 28px;background:#FFFFFF;color:#77717A}
+.lit-head span+span{background:#F7F5F2;color:#1E1C1F}
+.lit-row{display:grid;grid-template-columns:1fr 1fr}
+.lit-row>div{padding:10px 28px;display:flex;flex-direction:column;gap:8px}
+.lit-head+.lit-row>div{padding-top:22px}
+.lit-row:last-child>div{padding-bottom:28px}
+.lit-row p{margin:0;font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7}
+.lit-row-haiku>div{padding-top:18px;padding-bottom:18px}
+.lit-haiku{font-style:italic;padding-left:20px;border-left:2px solid #E9A3B3}
+.lit-hint{margin:0;padding:8px 28px;border-top:1px solid #E8E4DF;font-size:13px;color:#77717A;display:flex;align-items:center;gap:6px}
+@media (prefers-reduced-motion: no-preference){.card.lit-card:hover{transform:none}}
+@media (max-width: 700px){
+  .lit-scroll{background:#FFFFFF}
+  .lit-head{display:none}
+  .lit-row{grid-template-columns:1fr;border-bottom:1px solid #E8E4DF}
+  .lit-row>div,.lit-head+.lit-row>div,.lit-row:last-child>div{padding:14px 20px}
+  .lit-row .lit-en{background:#F7F5F2}
+  .lit-row>div::before{font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#77717A}
+  .lit-row .lit-fr::before{content:"FR"}
+  .lit-row .lit-en::before{content:"EN";color:#1E1C1F}
+  .lit-row p{font-size:16px}
+  .lit-hint{padding:6px 20px;font-size:12px}
+  .lit-top,.lit-note{padding:14px 20px !important}
+  .lit-top h3{font-size:18px !important}
+  .lit-top p{font-size:13px !important;line-height:1.45}
+  .lit-note p+p{font-size:14px !important;line-height:1.45}
+}
 </style>
 </head>
 <body>
@@ -172,24 +203,33 @@
 <h2 id="samples" style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 38px; letter-spacing: -0.01em">Exemples</h2>
 </div>
 
-<article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
-<div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
-<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">[Extrait littéraire : titre et auteur]</h3>
-<p style="margin: 0; color: #55505A; font-size: 15px">Traduction littéraire · Mémoire de master</p>
+<!-- Sample 1: literary -->
+<article class="card reveal lit-card" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
+<div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
+<h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">« Gardiens de mémoire » de Gaël Octavia</h3>
+<p style="margin: 0; color: #55505A; font-size: 15px">Traduction littéraire · Français vers anglais · Mémoire de master (note : 85)</p>
 </div>
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex: 1 1 320px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #77717A">Original · [français ou italien]</p>
-<p style="margin: 0">[Texte source]</p>
+<p style="margin: 0; color: #55505A; font-size: 15px">Un projet de traduction littéraire à partir du recueil de nouvelles de l’autrice martiniquaise Gaël Octavia, qui explore des thèmes et des expériences ancrés dans l’identité et la culture martiniquaises. <span style="color: #77717A">Extrait de <i>L’Étrangeté de Mathilde T. et autres nouvelles</i> (Gaël Octavia, 2025).</span></p>
 </div>
-<div style="flex: 1 1 320px; padding: 28px; background: #F7F5F2; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1E1C1F">Traduction · anglais</p>
-<p style="margin: 0">[Traduction]</p>
+<div class="lit-scroll" tabindex="0" role="region" aria-label="Extrait : original français et traduction anglaise, côte à côte">
+<div class="lit-head" aria-hidden="true"><span>Original · français</span><span>Traduction · anglais</span></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Donc, c'est ta mère qui est japonaise, s'empressa-t-elle de conclure sans s'expliquer pour autant comment le fruit d'une idylle camerouno-nipponne avait pu donner un si fin connaisseur de son île.</p></div><div class="lit-en" lang="en"><p>“So, you are Japanese on your mother’s side,” she hastily concluded, not quite understanding how the fling between a Japanese woman and Cameroonian man could have possibly produced someone so knowledgeable about her island.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>— Ma mère, c'est la Martinique », fit très sérieusement Senkichi.</p></div><div class="lit-en" lang="en"><p>“She isn’t my mother. Martinique is,” he replied very seriously.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Kiko épousa Samuel, devint française par la même occasion, mais l'amour ne dura qu'un temps. Samuel la délaissa bientôt et, pour finir, quitta Paris au bras d'une autre conquête. La belle de Kyoto ne s'en remit jamais. Elle se mit en tête d'avoir un enfant de Samuel ou, tout au moins, un enfant qui aurait l'air d'être de lui. Elle prit un certain nombre d'amants qui lui ressemblaient mais au bout de trois années de tentatives infructueuses, une batterie de tests préconisés par son gynécologue porta à son comble son malheur en la déclarant stérile.</p></div><div class="lit-en" lang="en"><p>Kiko married Samuel, gaining French citizenship in the process, but their love was short-lived. Samuel soon abandoned her and left Paris altogether with yet another conquest on his arm. The beauty from Kyoto never got over it. She set her mind to having Samuel's child—or, at least, a child who looked as though it were his. She went on to have a string of lovers who each resembled him. But after three years of fruitless attempts, the results of a series of tests recommended to her by a gynaecologist brought her misery to a new height: she was infertile.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>«Mais Kiko Ikeda était une coriace », sourit Senkichi.</p></div><div class="lit-en" lang="en"><p>“But Kiko was a fighter,” Senkichi said with a smile.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Restait l'adoption. Elle parcourut le monde, les fichiers d'orphelins des agences d'adoption, en quête de l'enfant idéal selon des critères qui n'appartenaient qu'à elle.</p></div><div class="lit-en" lang="en"><p>There was still adoption. She scoured adoption agencies’ records of orphans from all over the world, in search of the perfect child, who matched some ideal of her own.</p></div></div>
+<div class="lit-row lit-row-haiku"><div class="lit-fr" lang="fr"><p class="lit-haiku">Nègre japonais<br>Hypothétique mélange<br>Jamais accompli</p></div><div class="lit-en" lang="en"><p class="lit-haiku">Congo and Japan<br>A hypothetical mix<br>Never came to be</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Un jour, enfin, elle tomba nez à nez avec son fantasme personnifié par un petit Kalinago de la Dominique, un pur « Indien » des Amériques, descendant des Caraïbes rescapés du génocide.</p></div><div class="lit-en" lang="en"><p>One day, at last, she came face to face with her fantasy, embodied by a young Kalinago from Dominica—a pure “Indian” of the Americas, descended from the Caribs who survived the genocide.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>« Mais Kiko avait beaucoup donné de sa personne pendant ces années, poursuivit Senkichi. Elle avait voyagé, elle avait cherché. Elle ne s'était consacrée qu'à son objectif, son obsession, comme une droguée en quête d'une ligne blanche. Elle était épuisée.</p></div><div class="lit-en" lang="en"><p>“But Kiko had already given so much of herself over the years,” Senkichi went on.</p><p>She’d travelled far and wide; she’d searched high and low. She’d devoted herself entirely to her mission, her obsession, like a drug addict chasing their next hit. She was exhausted.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Quand elle trouva enfin l'enfant et qu'il fallut l'emporter en France, elle n'en avait presque plus la force.</p></div><div class="lit-en" lang="en"><p>When she finally found a child and the time came to take them back to France, she had hardly any strength left.</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>« Par chance, il existait un bout de France assez proche de la Dominique : ici. »</p></div><div class="lit-en" lang="en"><p>“Luckily for her, there was a little piece of France not far from Dominica: here.”</p></div></div>
+<div class="lit-row"><div class="lit-fr" lang="fr"><p>Arrivée en Martinique, Kiko réalisa peut-être ce qu'elle avait fait. Son projet était accompli, mais elle avait un bébé sur les bras. Un bébé qui, au fond, ne l'intéressait pas. Kiko fut saisie de culpabilité.</p></div><div class="lit-en" lang="en"><p>Upon arriving in Martinique, Kiko may have realised what she’d done. Her mission was complete, but now she had a baby in her arms. A baby who, deep down, she had no interest in. Kiko was overcome with guilt.</p></div></div>
 </div>
-</div>
-<div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
+<p class="lit-hint">Faites défiler le cadre pour lire l’extrait <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></p>
+<div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Note de la traductrice</p>
-<p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">[Une phrase sur un choix de traduction, p. ex. comment vous avez conservé un jeu de mots ou adapté une référence culturelle.]</p>
+<p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">Une attention particulière a été portée à la préservation des qualités poétiques du texte source, notamment les haïkus qui le ponctuent, et de la voix singulière de l’autrice, femme martiniquaise, tout en conservant la spécificité culturelle du texte grâce à des choix de traduction réfléchis.</p>
 </div>
 </article>
 
@@ -453,6 +493,21 @@
 (function(){var l=document.querySelector('.logo');if(!l)return;var t;
 l.addEventListener('touchstart',function(e){e.preventDefault();l.classList.toggle('zoom');clearTimeout(t);if(l.classList.contains('zoom'))t=setTimeout(function(){l.classList.remove('zoom')},3000)},{passive:false});
 document.addEventListener('touchstart',function(e){if(!l.contains(e.target))l.classList.remove('zoom')},{passive:true});})();
+</script>
+<script>
+/* Literary extract: size the scrolling box so the whole card (heading, extract, translator's note) fits the screen */
+(function(){
+  var card=document.querySelector('.lit-card'); if(!card) return;
+  var box=card.querySelector('.lit-scroll');
+  function fit(){
+    var hdr=document.querySelector('header'), top=0;
+    if(hdr && getComputedStyle(hdr).position==='sticky') top=hdr.offsetHeight;
+    var rest=card.offsetHeight-box.offsetHeight;
+    box.style.height=Math.max(240, window.innerHeight-top-32-rest)+'px';
+  }
+  fit(); window.addEventListener('resize',fit);
+  if(document.fonts) document.fonts.ready.then(fit);
+})();
 </script>
 </body>
 </html>
