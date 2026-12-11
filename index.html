@@ -35,7 +35,7 @@
 }
 @media (min-width: 701px){#about{scroll-margin-top:calc(var(--hdr, 80px) + 8px)}}
 @media (max-width: 700px){header > div{padding:8px 20px !important;gap:0 16px !important}header .mainnav{gap:0 18px !important;font-size:14.5px !important}header .mainnav a{padding:7px 0 !important}header .lang > *{min-height:36px !important}[id]{scroll-margin-top:calc(var(--hdr, 90px) + 12px)}section.hero{min-height:calc(100svh - var(--hdr, 90px))}}
-@media (max-width: 520px){.mt{font-size:16px !important}}
+@media (max-width: 700px){.mt,.mt-fr{font-size:16px !important}}
 .mt-wrap{position:relative}
 .mt-wrap.mt-wide{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,30%,170px);column-gap:28px}
 .mt-margin{position:relative;display:none}
@@ -313,7 +313,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 
 <!-- Sample 3: advertising (posters) -->
 <article class="card reveal smp" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
-<div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
+<div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
 <div class="type-wrap"><p class="type-label">Advertising translation</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">Biocoop and Synadis Bio: “Vous trouvez ça idiot ?”</h3></div>
 <p style="margin: 0; color: #55505A; font-size: 15px">French into English · MA formative assessment</p>
@@ -332,7 +332,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <img src="ad-translated.jpg?v=3" alt="English transcreation of the poster: a short dialogue about driving to buy milk, with a potato and the line “Sounds stupid, right?”" width="824" height="820" loading="lazy" style="width: 100%; max-width: 420px; height: auto; align-self: center; border: 1px solid #E8E4DF; border-radius: 8px; background: #FFFFFF">
 </figure>
 </div>
-<div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
+<div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Translator’s note</p>
 <p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">Both verbal and non-verbal elements were transcreated and localised for British audiences, drawing on techniques common in English advertising, such as the rule of three, alliteration and the use of colour.</p>
 </div>
@@ -340,7 +340,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 
 <!-- Sample 4: subtitling -->
 <article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
-<div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
+<div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
 <div class="type-wrap"><p class="type-label">Video translation and subtitling</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px"><i>Un viaggio musicale nel tempo</i></h3></div>
 <p style="margin: 0; color: #55505A; font-size: 15px">TEDxTrento · Italian into English · Volunteer work, TED Translators</p>
@@ -353,14 +353,14 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </div>
 <div style="align-self: center; width: 100%; max-width: 820px"><a href="https://www.youtube.com/watch?v=cEIgC1ZX_Qs" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #1E1C1F; color: #FFFFFF; font-weight: 600; text-decoration: none">Watch with my subtitles</a></div>
 </div>
-<div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
+<div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Translator’s note</p>
 <p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">Subtitling calls for precise spotting, with timings and character limits that follow TED’s style guidelines, alongside an accurate rendering of spoken, often colloquial, language and expressions.</p>
 </div>
 </article>
 
 <article class="card reveal" style="background: #FFFFFF; border: 1px solid #E8E4DF; border-radius: 12px; overflow: hidden">
-<div style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
+<div class="lit-top" style="padding: 20px 28px; border-bottom: 1px solid #E8E4DF; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px">
 <div class="type-wrap"><p class="type-label">Machine translation post-editing</p><h3 style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 20px">Machine vs me</h3></div>
 <p style="margin: 0; color: #55505A; font-size: 15px">French into English · MA summative project (grade 72)</p>
@@ -376,12 +376,12 @@ div:has(> .type-wrap){align-items:flex-end !important}
 </div>
 <div style="display: flex; flex-wrap: wrap">
 <div style="flex: 1 1 300px; padding: 24px 20px; border-right: 1px solid #E8E4DF">
-<p lang="fr" style="margin: 0; font-size: 18px; line-height: 1.7">La grammaire égalitaire en français se manifeste notamment par l’emploi du point médian, comme dans la phrase : « Les électeur·rice·s ont désigné leurs représentant·e·s à la Chambre. »</p>
+<p class="mt-fr" lang="fr" style="margin: 0; font-size: 17px; line-height: 1.7">La grammaire égalitaire en français se manifeste notamment par l’emploi du point médian, comme dans la phrase : « Les électeur·rice·s ont désigné leurs représentant·e·s à la Chambre. »</p>
 </div>
 <div style="flex: 1.5 1 440px; padding: 24px 20px; background: #FAF9F7">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px"><p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #77717A">Machine output</p><p style="margin: 0; font-size: 13px; color: #77717A">Hover over or tap a highlighted phrase</p></div>
 <div class="mt-wrap v-hl">
-<p class="mt" lang="en" style="margin: 0; font-size: 18px; line-height: 1.7"><span class="fix" data-n="1"><del>Egalitarian grammar</del><ins>Gender-inclusive language</ins></span><span class="pen-n mt-num" aria-hidden="true">1</span> in French <span class="fix" data-n="2"><del>manifests itself notably through</del><ins>is most visible in</ins></span><span class="pen-n mt-num" aria-hidden="true">2</span> the use of the middle dot, as in the sentence: <span class="fix" data-n="3" data-noq><del>“voter-r·ess have elected their representativ·es to the chamber.”</del><ins>keep the French!</ins></span><span class="pen-n mt-num" aria-hidden="true">3</span></p>
+<p class="mt" lang="en" style="margin: 0; font-size: 17px; line-height: 1.7"><span class="fix" data-n="1"><del>Egalitarian grammar</del><ins>Gender-inclusive language</ins></span><span class="pen-n mt-num" aria-hidden="true">1</span> in French <span class="fix" data-n="2"><del>manifests itself notably through</del><ins>is most visible in</ins></span><span class="pen-n mt-num" aria-hidden="true">2</span> the use of the middle dot, as in the sentence: <span class="fix" data-n="3" data-noq><del>“voter-r·ess have elected their representativ·es to the chamber.”</del><ins>keep the French!</ins></span><span class="pen-n mt-num" aria-hidden="true">3</span></p>
 <div class="mt-margin" aria-hidden="true"></div>
 <svg class="mt-arrows" aria-hidden="true"></svg>
 </div>
@@ -397,7 +397,7 @@ div:has(> .type-wrap){align-items:flex-end !important}
 <ol class="mt-why" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #3D3840"><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">1</span><span><b style="font-weight: 600">Terminology.</b> “Egalitarian grammar” is a literal rendering that does not appear in English corpora; “gender-inclusive language” is the established term.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">2</span><span><b style="font-weight: 600">Grammar.</b> The reflexive verb (<i lang="fr">se manifeste</i>) produces an unnatural construction in English.</span></li><li style="display: flex; gap: 10px; align-items: baseline"><span class="pen-n" style="flex: none; margin: 0">3</span><span><b style="font-weight: 600">Function.</b> The sentence serves to illustrate French grammar, so translating it would defeat its purpose. It stays in French.</span></li></ol>
 </div>
 </div>
-<div style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
+<div class="lit-note" style="padding: 18px 28px; border-top: 1px solid #E8E4DF; background: #FBF9F7; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B04860">Translator’s note</p>
 <p style="margin: 0; flex: 1 1 320px; font-family: 'Lora', Georgia, serif; font-style: italic; color: #55505A">My research found that MT and AI handle specialist and contemporary terminology inconsistently. I treat them as a first draft, never the final word: research, terminology management and human post-editing make the final translation accurate.</p>
 </div>
